@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Renyuan Ma</title>
+<meta name="description" content="Renyuan Ma, Ph.D. candidate in Statistics and Data Science at Yale University, working on random matrix theory, high-dimensional probability, and the theory of machine learning.">
+<meta property="og:title" content="Renyuan Ma">
+<meta property="og:description" content="Ph.D. candidate in Statistics and Data Science at Yale University. Random matrix theory, high-dimensional probability, and the theory of machine learning.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231f4e79'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='28' font-weight='700' fill='white' text-anchor='middle'%3ERM%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #fbfbf9;
+    --text: #1c1c1e;
+    --muted: #5d5d66;
+    --rule: #e2e0da;
+    --accent: #1f4e79;
+    --accent-hover: #143654;
+    --chip-bg: #edf2f7;
+    --chip-text: #1f4e79;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141619;
+      --text: #e7e5e2;
+      --muted: #a4a2a9;
+      --rule: #2b2e33;
+      --accent: #8fb9e6;
+      --accent-hover: #b8d3f1;
+      --chip-bg: #1d2834;
+      --chip-text: #a9c8ea;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+    font-size: 18px;
+    line-height: 1.6;
+  }
+  main {
+    max-width: 46rem;
+    margin: 0 auto;
+    padding: 3.5rem 1.5rem 3rem;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover, a:focus-visible { color: var(--accent-hover); text-decoration: underline; }
+  .sans {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+
+  /* Header */
+  .hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+  .hero-text { flex: 1 1 auto; min-width: 0; }
+  .photo {
+    flex: 0 0 auto;
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 0 0 1px var(--rule);
+  }
+  header h1 {
+    font-size: 2.4rem;
+    line-height: 1.15;
+    margin: 0 0 0.35rem;
+    letter-spacing: -0.01em;
+  }
+  .role { margin: 0; color: var(--muted); }
+  .links {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.4rem;
+    font-size: 0.95rem;
+  }
+  .links .email { color: var(--muted); }
+
+  /* Sections */
+  section { margin-top: 2.6rem; }
+  h2 {
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: var(--muted);
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 0.45rem;
+    margin: 0 0 1.1rem;
+  }
+  h3 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin: 1.6rem 0 0.7rem;
+  }
+  h3:first-of-type { margin-top: 0; }
+  p { margin: 0 0 1rem; }
+  .interests { color: var(--muted); }
+  .interests strong { color: var(--text); font-weight: 600; }
+
+  /* Papers */
+  .pubs { list-style: none; padding: 0; margin: 0; }
+  .pubs li { margin: 0 0 1.15rem; }
+  .pubs .title { display: block; font-weight: 600; }
+  .pubs .authors, .pubs .venue { display: block; color: var(--muted); }
+  .pubs .authors strong { color: var(--text); font-weight: 600; }
+  .pubs .venue em { font-style: italic; }
+  .chips { display: inline-flex; flex-wrap: wrap; gap: 0.35rem; margin-left: 0.4rem; vertical-align: 0.1em; }
+  .chips a {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    line-height: 1;
+    padding: 0.3rem 0.55rem;
+    border-radius: 999px;
+    background: var(--chip-bg);
+    color: var(--chip-text);
+  }
+  .chips a:hover { text-decoration: none; filter: brightness(0.96); }
+
+  /* Dated lists (talks, education, honors) */
+  .dated {
+    display: grid;
+    grid-template-columns: 8.5rem 1fr;
+    gap: 0.55rem 1.25rem;
+    margin: 0;
+  }
+  .dated dt { color: var(--muted); font-size: 0.9rem; padding-top: 0.15rem; }
+  .dated dd { margin: 0; }
+  .dated dd .note { display: block; color: var(--muted); }
+
+  footer {
+    margin-top: 3rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--rule);
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+
+  @media (max-width: 600px) {
+    body { font-size: 17px; }
+    main { padding: 2rem 16px 2.5rem; }
+    header h1 { font-size: 2rem; }
+    .hero { flex-direction: column-reverse; align-items: flex-start; gap: 1.25rem; }
+    .photo { width: 112px; height: 112px; }
+    .dated { grid-template-columns: 1fr; gap: 0; }
+    .dated dt { padding-top: 0.9rem; }
+    .dated dt:first-child { padding-top: 0; }
+  }
+
+  @media print {
+    body { background: #fff; color: #000; font-size: 11pt; }
+    main { padding: 0; max-width: none; }
+    a { color: #000; }
+    .chips { display: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+  <header class="hero">
+    <div class="hero-text">
+    <h1>Renyuan Ma</h1>
+    <p class="role">Ph.D. candidate, Department of Statistics and Data Science, Yale University</p>
+    <ul class="links sans">
+      <li><a href="cv.pdf">CV</a></li>
+      <li><a href="https://statistics.yale.edu/profile/renyuan-ma">Yale profile</a></li>
+      <li><a href="#papers">Papers</a></li>
+      <!-- Add when available:
+      <li><a href="https://scholar.google.com/citations?user=YOUR_ID">Google Scholar</a></li>
+      -->
+      <li class="email">jack.ma.rm2545 [at] yale.edu</li>
+    </ul>
+    </div>
+    <img class="photo" src="photo.jpg" width="300" height="300" alt="Photo of Renyuan Ma">
+  </header>
+
+  <section id="about">
+    <h2 class="sans">About</h2>
+    <p>I am a Ph.D. candidate in Statistics and Data Science at Yale University, advised by Zhou Fan and Hemant Tagare. I am on the 2026&ndash;2027 academic job market.</p>
+    <p>I work in random matrix theory and high-dimensional probability. Much of my recent work builds a local spectral theory for data with nonlinear dependence, such as features computed by neural networks, samples from generative models and draws from Gibbs measures, where the classical assumption of independent entries fails. I am increasingly drawn to the theory of machine learning: the high-dimensional dynamics of training algorithms, neural scaling laws, and the spectra of learned features.</p>
+    <p class="interests"><strong>Interests:</strong> random matrix theory, free probability, high-dimensional probability and statistics, random tensors and spin glasses, and statistical questions in machine learning.</p>
+  </section>
+
+  <section id="papers">
+    <h2 class="sans">Papers</h2>
+
+    <h3 class="sans">Published</h3>
+    <ol class="pubs">
+      <li>
+        <span class="title">Kronecker-product random matrices and a matrix least squares problem</span>
+        <span class="authors">Zhou Fan and <strong>Renyuan Ma</strong></span>
+        <span class="venue"><em>The Annals of Probability</em> 54(2), 973&ndash;1033, 2026
+          <span class="chips sans"><a href="https://doi.org/10.1214/25-AOP1784">Journal</a><a href="https://arxiv.org/abs/2406.00961">arXiv</a></span>
+        </span>
+      </li>
+      <li>
+        <span class="title">A generative model for controllable feature heterophily in graphs</span>
+        <span class="authors">Haoyu Wang, <strong>Renyuan Ma</strong>, Gonzalo Mateos, and Luana Ruiz</span>
+        <span class="venue"><em>IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)</em>, 471&ndash;475, 2026
+          <span class="chips sans"><a href="https://doi.org/10.1109/ICASSP55912.2026.11461969">Proceedings</a><a href="https://arxiv.org/abs/2509.23230">arXiv</a></span>
+        </span>
+      </li>
+    </ol>
+
+    <h3 class="sans">Preprints</h3>
+    <ol class="pubs">
+      <li>
+        <span class="title">The anisotropic local law for sample covariance matrices under quadratic-form concentration</span>
+        <span class="authors"><strong>Renyuan Ma</strong> and Theodor Misiakiewicz</span>
+        <span class="venue">2026
+          <span class="chips sans"><a href="https://arxiv.org/abs/2609.09440">arXiv</a></span>
+        </span>
+      </li>
+      <li>
+        <span class="title">Anisotropic local law for non-separable sample covariance matrices</span>
+        <span class="authors">Zhou Fan, <strong>Renyuan Ma</strong>, Elliot Paquette, and Zhichao Wang</span>
+        <span class="venue">2026
+          <span class="chips sans"><a href="https://arxiv.org/abs/2602.17960">arXiv</a></span>
+        </span>
+      </li>
+      <li>
+        <span class="title">Sampling transferable graph neural networks with limited graph information</span>
+        <span class="authors">Haoyu Wang, <strong>Renyuan Ma</strong>, Gonzalo Mateos, and Luana Ruiz</span>
+        <span class="venue">2024, revised 2026
+          <span class="chips sans"><a href="https://arxiv.org/abs/2410.16593">arXiv</a></span>
+        </span>
+      </li>
+    </ol>
+
+    <h3 class="sans">In preparation</h3>
+    <ol class="pubs">
+      <li>
+        <span class="title">Tracy&ndash;Widom&ndash;Airy statistics at each spectral edge for non-separable sample covariance matrices</span>
+        <span class="authors"><strong>Renyuan Ma</strong>, Zhou Fan, and Theodor Misiakiewicz</span>
+      </li>
+      <li>
+        <span class="title">Eigenvalue rigidity of multilayer neural networks</span>
+        <span class="authors"><strong>Renyuan Ma</strong> and Garrett (Gang) Wen</span>
+      </li>
+      <li>
+        <span class="title">Weighted fourth-moment expansions for a degree-four harmonic spherical spin glass</span>
+        <span class="authors">Zhou Fan, <strong>Renyuan Ma</strong>, Elliot Paquette, and Zhichao Wang</span>
+      </li>
+    </ol>
+  </section>
+
+  <section id="talks">
+    <h2 class="sans">Selected talks</h2>
+    <dl class="dated">
+      <dt class="sans">Sep 2026</dt>
+      <dd>The anisotropic local law of sample covariance matrices under quadratic form concentration
+        <span class="note">Rising Stars in Statistics and Data Science, Cornell University (invited)</span></dd>
+      <dt class="sans">Jul 2025</dt>
+      <dd>Kronecker-product random matrices and a matrix least squares problem
+        <span class="note">INFORMS Applied Probability Society Conference, Atlanta (invited)</span></dd>
+    </dl>
+  </section>
+
+  <section id="education">
+    <h2 class="sans">Education</h2>
+    <dl class="dated">
+      <dt class="sans">2021&ndash;2027</dt>
+      <dd>Ph.D. in Statistics and Data Science, Yale University (expected May 2027)
+        <span class="note">Advisers: Zhou Fan and Hemant Tagare</span></dd>
+      <dt class="sans">2021</dt>
+      <dd>B.S. in Mathematics with Honors, The Ohio State University</dd>
+      <dt class="sans">2017&ndash;2019</dt>
+      <dd>Budapest Semesters in Mathematics (2017&ndash;2018) and Math in Moscow (2018&ndash;2019)</dd>
+    </dl>
+  </section>
+
+  <section id="honors">
+    <h2 class="sans">Honors</h2>
+    <dl class="dated">
+      <dt class="sans">2024&ndash;2025</dt>
+      <dd>Nathan Hale Associates Fellowship Award, Yale University</dd>
+      <dt class="sans">2020</dt>
+      <dd>Gordon Competition Honorable Mention, The Ohio State University</dd>
+    </dl>
+  </section>
+
+  <section id="contact">
+    <h2 class="sans">Contact</h2>
+    <p>jack.ma.rm2545 [at] yale.edu<br>
+    Department of Statistics and Data Science, Yale University, New Haven, CT</p>
+  </section>
+
+  <footer class="sans">Last updated November 2026</footer>
+
+</main>
+</body>
+</html>
